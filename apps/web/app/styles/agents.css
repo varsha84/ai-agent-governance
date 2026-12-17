@@ -1,0 +1,240 @@
+/* Page styles: agents (product mockup design). Shared classes live in globals.css. */
+/* Scoped to the agent page so generic names (.meta, .dl, .note) can't clash with other pages. */
+
+.agent-page .agent-head {
+  display: grid;
+  gap: 10px;
+}
+.agent-page .agent-head h1 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+.agent-page .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 22px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.agent-page .meta b {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.agent-page .desc {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  max-width: 58ch;
+  margin-top: 10px;
+  color: var(--foreground);
+}
+.agent-page .src {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+}
+
+/* Owner */
+.agent-page .owner {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 0.8fr) minmax(0, 2fr);
+  gap: 8px 22px;
+  align-items: center;
+  padding: 22px 0;
+  border-top: 1px solid var(--foreground);
+  border-bottom: 1px solid var(--line);
+}
+.agent-page .avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+}
+.agent-page .owner-main {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.agent-page .owner-name {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.agent-page .owner-role {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.agent-page .owner-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  min-width: 0;
+}
+.agent-page .owner-facts div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.agent-page .owner-facts dt {
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+}
+.agent-page .owner-facts dd {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.agent-page .owner-src {
+  grid-column: 2 / -1;
+}
+@media (max-width: 1100px) {
+  .agent-page .owner {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+  .agent-page .owner-facts {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .agent-page .owner-src {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Definition list: hairline rows, label left, value right */
+.agent-page .dl {
+  display: grid;
+  font-size: 13.5px;
+  margin: 0;
+}
+.agent-page .dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.agent-page .dl dt {
+  color: var(--muted-foreground);
+}
+.agent-page .dl dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+  flex: none;
+  max-width: 55%;
+}
+
+/* Timeline */
+.agent-page .tl {
+  display: grid;
+  position: relative;
+  padding-left: 22px;
+}
+.agent-page .tl::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--line);
+}
+.agent-page .tl li {
+  position: relative;
+  padding: 0 0 18px;
+  display: grid;
+  gap: 2px;
+  font-size: 13.5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.agent-page .tl li::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--background);
+  border: 2px solid var(--faint);
+}
+.agent-page .tl li.f::before {
+  border-color: var(--risk);
+  background: var(--risk);
+}
+.agent-page .tl li.p::before {
+  border-color: var(--success);
+  background: var(--success);
+}
+.agent-page .tl time {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+}
+
+/* Review note (instructions) */
+.agent-page .note {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 12px;
+}
+.agent-page .note b {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--risk);
+  color: var(--background);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+}
+.agent-page .note b.ok {
+  background: var(--success);
+}
+.agent-page .note b.mut {
+  background: var(--faint);
+}
+
+/* A failing policy: a rose rule on the left, fading tint, as the mockup flags an instruction line. */
+.agent-page .policy-fail {
+  border-left: 2px solid var(--risk);
+  padding-left: 12px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--risk) 7%, transparent),
+    transparent 70%
+  );
+}
+
+/* Detail below the summary: main column and side column */
+.agent-page .agent-main {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 56px;
+}
+@media (max-width: 1100px) {
+  .agent-page .agent-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+}

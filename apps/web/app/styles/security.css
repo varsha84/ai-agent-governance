@@ -1,0 +1,289 @@
+/* Page styles: security (product mockup design). Shared classes live in globals.css. */
+/* Scoped to the Security and Task manager views (class "secv") so other pages' styles can't clash. */
+.secv {
+  /* Tabs: a row of plain words, the chosen one underlined in green. */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    font-size: 13px;
+    color: var(--muted-foreground);
+  }
+  .tabs button {
+    white-space: nowrap;
+  }
+  .tabs button:hover:not(:disabled) {
+    color: var(--foreground);
+  }
+  .tabs button:disabled {
+    color: var(--faint);
+    cursor: default;
+  }
+  .tabs button[aria-pressed="true"] {
+    color: var(--foreground);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+    text-decoration-color: var(--primary);
+  }
+
+  /* View through (ADR 0028): which framework the page is read through. Plain words, no boxes. */
+  .lens {
+    display: grid;
+    gap: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .lens-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 20px;
+  }
+  .lens-label {
+    font-size: 13px;
+    color: var(--muted-foreground);
+  }
+  .lens .tabs {
+    font-size: 14px;
+    padding-bottom: 10px;
+  }
+  .lens-note {
+    max-width: 78ch;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted-foreground);
+    padding-bottom: 8px;
+  }
+  .cause-weight {
+    margin-top: 4px;
+    font-size: 12.5px;
+  }
+
+  /* Root causes: one row per kind of finding. */
+  .causes {
+    display: grid;
+  }
+  .cause {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) 220px 150px;
+    gap: 24px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .cause-cnt {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: 2.2rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .cause-cnt small {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    letter-spacing: 0;
+    color: var(--muted-foreground);
+    margin-top: 6px;
+  }
+  .cause.crit .cause-cnt {
+    color: var(--destructive-ink);
+  }
+  .cause h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .cause-desc {
+    font-size: 13px;
+    color: var(--muted-foreground);
+    margin-top: 4px;
+  }
+  .cause-fx {
+    font-size: 12.5px;
+    color: var(--muted-foreground);
+  }
+  .cause-fx b {
+    display: block;
+    color: var(--foreground);
+    font-weight: 500;
+    font-size: 13px;
+  }
+  .cause-go {
+    justify-self: end;
+    text-align: right;
+    display: grid;
+    gap: 6px;
+    justify-items: end;
+  }
+  .cause-agents {
+    grid-column: 2 / -1;
+    margin-top: 4px;
+  }
+
+  /* Pill action with an arrow circle, as in the mockup. */
+  .act {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 7px 8px 7px 16px;
+    white-space: nowrap;
+  }
+  .act:disabled {
+    opacity: 0.6;
+  }
+  .act i {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--primary-foreground);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-style: normal;
+    font-size: 12px;
+  }
+
+  /* Dot matrix: findings by what the agent can do x severity. */
+  .matrix {
+    display: grid;
+    grid-template-columns: 110px repeat(4, minmax(0, 1fr));
+    row-gap: 6px;
+    font-size: 12.5px;
+  }
+  .matrix .ch {
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+    text-align: center;
+    padding-bottom: 8px;
+  }
+  .matrix .rh {
+    color: var(--muted-foreground);
+    align-self: center;
+    line-height: 1.3;
+    padding-right: 8px;
+  }
+  .matrix .cell {
+    height: 72px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    border-top: 1px solid var(--line);
+  }
+  .matrix .cell b {
+    border-radius: 50%;
+    display: block;
+  }
+  .matrix .cell em {
+    position: absolute;
+    bottom: 3px;
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted-foreground);
+  }
+  .c-calm b {
+    background: var(--dot-calm);
+  }
+  .c-soft b {
+    background: var(--risk-soft);
+  }
+  .c-hot b {
+    background: var(--risk);
+  }
+
+  /* Coverage-style lines: label, thin bar, number. */
+  .cov {
+    display: grid;
+    gap: 14px;
+  }
+  .cov > div {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr) 40px;
+    gap: 14px;
+    align-items: center;
+    font-size: 13px;
+  }
+  .cov .n {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-align: right;
+  }
+  /* Findings by policy and Frameworks: long labels and "17/259" counts need more room. */
+  .cov.wide > div {
+    grid-template-columns: minmax(120px, 0.9fr) minmax(0, 1fr) 52px;
+  }
+
+  /* A big fraction (Security issues headline). */
+  .fraction {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(3.4rem, 8vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .fraction span {
+    color: var(--faint);
+  }
+  /* Fix prompt panel inside a finding row. */
+  .fixprompt {
+    border-left: 2px solid var(--primary);
+    padding: 2px 0 2px 14px;
+    margin-top: 10px;
+    display: grid;
+    gap: 6px;
+  }
+  .fixprompt p {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 1100px) {
+    .cause {
+      grid-template-columns: 96px minmax(0, 1fr);
+    }
+    .cause-fx,
+    .cause-go {
+      grid-column: 2;
+      justify-self: start;
+      justify-items: start;
+      text-align: left;
+    }
+    .cause-agents {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 720px) {
+    .cause {
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 14px;
+    }
+    .cause-cnt {
+      font-size: 1.8rem;
+    }
+    .matrix {
+      grid-template-columns: 72px repeat(4, minmax(0, 1fr));
+      font-size: 11px;
+    }
+    .matrix .ch {
+      font-size: 10px;
+    }
+    .cov > div {
+      grid-template-columns: 96px minmax(0, 1fr) 40px;
+    }
+    .cov.wide > div {
+      grid-template-columns: 110px minmax(0, 1fr) 52px;
+    }
+  }
+}

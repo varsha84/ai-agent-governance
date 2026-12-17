@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Runa.Api": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:5080"
+    }
+  }
+}

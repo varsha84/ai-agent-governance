@@ -1,0 +1,39 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Personal agent config
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Scratch space
+scratch/
+
+# Dependencies and builds
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+dist/
+build/
+.next/
+.turbo/
+coverage/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.tsbuildinfo
+next-env.d.ts
+
+# Subagent git worktrees
+.claude/worktrees/
+.claude/runa.json
+
+.github/modernize/
+
+.github/

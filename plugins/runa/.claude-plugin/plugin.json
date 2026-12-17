@@ -1,0 +1,6 @@
+{
+  "name": "runa",
+  "version": "0.2.0",
+  "description": "Connect Claude Code folders to Runa, your organisation's register of AI agents. Run /runa:connect in an agent's folder.",
+  "author": { "name": "Runa" }
+}

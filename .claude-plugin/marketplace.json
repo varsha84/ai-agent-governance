@@ -1,0 +1,13 @@
+{
+  "name": "runa",
+  "owner": { "name": "Runa" },
+  "metadata": { "description": "Runa: the register of your organisation's AI agents." },
+  "plugins": [
+    {
+      "name": "runa",
+      "source": "./plugins/runa",
+      "description": "Connect Claude Code folders to Runa. Connected folders report tool names and approvals; content is discarded on arrival.",
+      "version": "0.2.0"
+    }
+  ]
+}

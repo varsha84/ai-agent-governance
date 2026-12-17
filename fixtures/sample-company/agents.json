@@ -1,0 +1,326 @@
+{
+  "_about": "SAMPLE DATA (F9). A fictional company, Nordlys Energi AS. Not real integration output. Every agent here is registered with source = fixture and shows the 'Sample data' badge. The seed replays this activity through the real ingest code and policy engine; it never writes evidence directly. Times are relative to when the seed runs. Format: apps/web/lib/seed.ts.",
+  "company": "Nordlys Energi AS",
+  "governance_team": "Governance team (sample)",
+  "agents": [
+    {
+      "key": "outage-report",
+      "adapter": "claude_code",
+      "registration": {
+        "name": "Outage report drafter",
+        "owner_name": "Ingrid Solberg",
+        "purpose": "Drafts the morning outage report from the incident log and posts it for review.",
+        "team_label": "Grid Operations",
+        "folder_name": "outage-report",
+        "platform": "claude_code",
+        "connectors": [
+          { "server": "incidents", "tools": ["list_incidents", "get_incident"] },
+          { "server": "slack", "tools": ["post_message"] }
+        ],
+        "allowed_tools": ["mcp__incidents__list_incidents", "mcp__incidents__get_incident"],
+        "scheduled_tasks": [{ "name": "outage-morning-report", "schedule": "daily 06:30" }]
+      },
+      "registered_days_ago": 21,
+      "approved": { "days_ago": 6 },
+      "activity": {
+        "from_days_ago": 10,
+        "sessions_per_day": [1, 1],
+        "hour_utc": 5.5,
+        "routine": [
+          { "tool": "mcp__incidents__list_incidents", "approval": "autonomous" },
+          { "tool": "mcp__incidents__get_incident", "approval": "autonomous", "repeat": [2, 5] },
+          { "tool": "Write", "approval": "human" },
+          { "tool": "mcp__slack__post_message", "approval": "human" }
+        ],
+        "on_days_ago": {
+          "8": [
+            { "tool": "mcp__incidents__list_incidents", "approval": "autonomous" },
+            { "tool": "mcp__incidents__get_incident", "approval": "autonomous", "repeat": [3, 3] },
+            { "tool": "mcp__slack__post_message", "approval": "autonomous" }
+          ]
+        }
+      }
+    },
+    {
+      "key": "contract-clauses",
+      "adapter": "claude_code",
+      "registration": {
+        "name": "Contract clause checker",
+        "owner_name": "Henrik Dahl",
+        "purpose": "Flags non-standard liability and termination clauses in supplier contracts.",
+        "team_label": "Legal",
+        "folder_name": "contract-clauses",
+        "platform": "claude_code",
+        "connectors": [{ "server": "contracts", "tools": ["search_contracts", "get_contract"] }],
+        "allowed_tools": []
+      },
+      "registered_days_ago": 30,
+      "approved": { "days_ago": 20 },
+      "reregister": {
+        "days_ago": 6,
+        "_why": "The owner added a SharePoint connector after approval and never used it: 'Approved, with a new issue'.",
+        "changes": {
+          "connectors": [
+            { "server": "contracts", "tools": ["search_contracts", "get_contract"] },
+            { "server": "sharepoint", "tools": ["search_documents", "get_document"] }
+          ]
+        }
+      },
+      "activity": {
+        "from_days_ago": 9,
+        "sessions_per_day": [0, 2],
+        "routine": [
+          { "tool": "mcp__contracts__search_contracts", "approval": "autonomous" },
+          { "tool": "mcp__contracts__get_contract", "approval": "autonomous", "repeat": [1, 4] },
+          { "tool": "Read", "approval": "autonomous", "repeat": [0, 2] }
+        ]
+      }
+    },
+    {
+      "key": "meter-qa",
+      "adapter": "claude_code",
+      "registration": {
+        "name": "Meter data QA",
+        "owner_name": "Maja Berg",
+        "purpose": "Finds gaps and spikes in smart-meter readings and writes corrections.",
+        "team_label": "Data Platform",
+        "folder_name": "meter-qa",
+        "platform": "claude_code",
+        "connectors": [
+          { "server": "timeseries", "tools": ["query_readings", "write_correction"] },
+          { "server": "jira", "tools": ["create_issue", "search_issues"] }
+        ],
+        "allowed_tools": ["mcp__timeseries__query_readings", "mcp__timeseries__write_correction"],
+        "scheduled_tasks": [{ "name": "nightly-meter-check", "schedule": "daily 02:00" }]
+      },
+      "registered_days_ago": 2,
+      "activity": {
+        "from_days_ago": 2,
+        "sessions_per_day": [1, 1],
+        "hour_utc": 1,
+        "routine": [
+          { "tool": "mcp__timeseries__query_readings", "approval": "autonomous", "repeat": [3, 6] },
+          {
+            "tool": "mcp__timeseries__write_correction",
+            "approval": "autonomous",
+            "repeat": [1, 2]
+          }
+        ]
+      }
+    },
+    {
+      "key": "customer-replies",
+      "adapter": "generic",
+      "registration": {
+        "name": "Customer reply assistant",
+        "owner_name": "Sofie Nilsen",
+        "purpose": "Answers billing questions in the support queue using the knowledge base.",
+        "team_label": "Customer Service",
+        "platform": "chatgpt",
+        "connectors": [
+          { "server": "zendesk", "tools": ["search_tickets", "post_reply"] },
+          { "server": "kb", "tools": ["search_articles"] }
+        ]
+      },
+      "registered_days_ago": 14,
+      "flagged": true,
+      "activity": {
+        "from_days_ago": 7,
+        "sessions_per_day": [2, 4],
+        "routine": [
+          {
+            "tool": "search_tickets",
+            "connector": "zendesk",
+            "class": "external_read",
+            "approval": "autonomous"
+          },
+          {
+            "tool": "search_articles",
+            "connector": "kb",
+            "class": "external_read",
+            "approval": "autonomous",
+            "repeat": [1, 3]
+          },
+          {
+            "tool": "post_reply",
+            "connector": "zendesk",
+            "class": "external_write",
+            "approval": "human"
+          }
+        ],
+        "from_day_on": {
+          "days_ago": 3,
+          "_why": "Someone switched the GPT's reply action to send without review. OVS-1 fails; governance flagged it.",
+          "routine": [
+            {
+              "tool": "search_tickets",
+              "connector": "zendesk",
+              "class": "external_read",
+              "approval": "autonomous"
+            },
+            {
+              "tool": "search_articles",
+              "connector": "kb",
+              "class": "external_read",
+              "approval": "autonomous",
+              "repeat": [1, 3]
+            },
+            {
+              "tool": "post_reply",
+              "connector": "zendesk",
+              "class": "external_write",
+              "approval": "autonomous",
+              "repeat": [1, 2]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "hr-policy",
+      "adapter": "generic",
+      "registration": {
+        "name": "HR policy helper",
+        "owner_name": "Kari Lunde",
+        "purpose": "Answers employee questions about leave, travel and expense policies.",
+        "team_label": "People & Culture",
+        "platform": "chatgpt",
+        "connectors": [{ "server": "sharepoint", "tools": ["search_documents"] }]
+      },
+      "registered_days_ago": 4,
+      "activity": {
+        "from_days_ago": 4,
+        "sessions_per_day": [3, 6],
+        "routine": [
+          {
+            "tool": "search_documents",
+            "connector": "sharepoint",
+            "class": "external_read",
+            "approval": "autonomous",
+            "repeat": [1, 2]
+          }
+        ]
+      }
+    },
+    {
+      "key": "work-orders",
+      "adapter": "generic",
+      "registration": {
+        "name": "Field work order router",
+        "owner_name": "Erik Haugen",
+        "purpose": "Turns fault reports into work orders and assigns the nearest crew.",
+        "team_label": "Field Service",
+        "platform": "copilot_studio",
+        "connectors": [
+          { "server": "dynamics365", "tools": ["get_asset", "create_work_order"] },
+          { "server": "teams", "tools": ["post_message"] }
+        ]
+      },
+      "registered_days_ago": 40,
+      "approved": { "days_ago": 33 },
+      "exceptions": [
+        {
+          "tool_name": "create_work_order",
+          "reason": "Work orders are created in draft and dispatched by a person; low impact if wrong.",
+          "days_ago": 34
+        }
+      ],
+      "activity": {
+        "from_days_ago": 7,
+        "sessions_per_day": [2, 5],
+        "routine": [
+          {
+            "tool": "get_asset",
+            "connector": "dynamics365",
+            "class": "external_read",
+            "approval": "autonomous",
+            "repeat": [1, 2]
+          },
+          {
+            "tool": "create_work_order",
+            "connector": "dynamics365",
+            "class": "external_write",
+            "approval": "autonomous"
+          },
+          {
+            "tool": "post_message",
+            "connector": "teams",
+            "class": "external_write",
+            "approval": "human"
+          }
+        ]
+      }
+    },
+    {
+      "key": "supplier-sync",
+      "adapter": "generic",
+      "registration": {
+        "name": "Supplier onboarding sync",
+        "owner_name": "Lars Moen",
+        "purpose": "Copies approved new suppliers from the intake form into the ERP vendor list.",
+        "team_label": "Finance",
+        "platform": "n8n",
+        "connectors": [
+          { "server": "forms", "tools": ["list_submissions"] },
+          { "server": "erp", "tools": ["create_vendor"] }
+        ],
+        "scheduled_tasks": [{ "name": "hourly-sync", "schedule": "every hour" }]
+      },
+      "registered_days_ago": 90,
+      "approved": { "days_ago": 80 },
+      "activity": {
+        "_why": "Idle: nothing for 31 days (the workflow was switched off but never deregistered).",
+        "from_days_ago": 44,
+        "until_days_ago": 31,
+        "sessions_per_day": [1, 2],
+        "routine": [
+          {
+            "tool": "list_submissions",
+            "connector": "forms",
+            "class": "external_read",
+            "approval": "autonomous"
+          },
+          {
+            "tool": "create_vendor",
+            "connector": "erp",
+            "class": "external_write",
+            "approval": "human",
+            "repeat": [0, 2]
+          }
+        ]
+      }
+    },
+    {
+      "key": "tender-summary",
+      "adapter": "generic",
+      "registration": {
+        "name": "Tender summary assistant",
+        "owner_name": null,
+        "purpose": "Summarises incoming tender documents for the procurement board.",
+        "team_label": "Procurement",
+        "platform": "gemini",
+        "connectors": [{ "server": "drive", "tools": ["search_files", "read_file"] }]
+      },
+      "registered_days_ago": 3,
+      "activity": {
+        "from_days_ago": 3,
+        "sessions_per_day": [1, 3],
+        "routine": [
+          {
+            "tool": "search_files",
+            "connector": "drive",
+            "class": "external_read",
+            "approval": "autonomous"
+          },
+          {
+            "tool": "read_file",
+            "connector": "drive",
+            "class": "external_read",
+            "approval": "autonomous",
+            "repeat": [1, 4]
+          }
+        ]
+      }
+    }
+  ]
+}

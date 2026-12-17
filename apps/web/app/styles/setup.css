@@ -1,0 +1,774 @@
+/* Page styles: setup (product mockup design). Shared classes live in globals.css. */
+
+/* ---------- Switch (mockup .sw) ---------- */
+.sw {
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--line);
+  position: relative;
+  flex: none;
+  transition: background-color 0.2s;
+}
+.sw::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow: 0 1px 2px oklch(0.24 0.03 160 / 0.2);
+  transition: left 0.25s;
+}
+.sw[aria-checked="true"] {
+  background: var(--primary);
+}
+.sw[aria-checked="true"]::after {
+  left: 19px;
+}
+.sw:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.sw:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Rows: frameworks, policies, testing types (mockup .fw) ---------- */
+.fws {
+  display: grid;
+}
+.fw {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) minmax(150px, 0.8fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.fws > .fw:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.fw .nm {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.fw .ds {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.fw .cv {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.fw .end {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fw.off .nm,
+.fw.off .ds {
+  opacity: 0.65;
+}
+/* A framework row: name (opens its requirements and coverage) and switch. Compact so the list scans. */
+.fw.fwk {
+  grid-template-columns: minmax(0, 1fr) 190px;
+  padding: 12px 0;
+}
+.fw-open {
+  justify-self: start;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 4px;
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s;
+}
+.fw-open:hover {
+  text-decoration-color: currentColor;
+}
+.fw-open:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+/* ADR 0028: a framework Runa's organisation profile requires; its switch is locked on. */
+.fw-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.fw-note {
+  margin: -4px 0 14px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+/* Planned frameworks: greyed, with a quiet "Planned" label in place of the switch. */
+.fw.planned .nm,
+.fw.planned .cv {
+  color: var(--muted-foreground);
+}
+/* A check row: just the name (opens its description, results and setting) and its state. */
+.fw.polk {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.fw-planned {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+/* A policy row: name and description left, results, then setting and switch. */
+.fw.pol {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 250px;
+  align-items: start;
+}
+.pol-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-foreground);
+  letter-spacing: 0.04em;
+}
+.refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.fw select,
+.setup-select {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 2px 2px 3px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.fw select:disabled,
+.setup-select:disabled {
+  opacity: 0.55;
+}
+
+/* A framework's requirements, in its popup. */
+.reqs ul {
+  margin-top: 10px;
+  display: grid;
+}
+.reqs li {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  align-items: baseline;
+}
+.reqs li .ref {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+}
+
+/* Sign-and-notice strip above a governance list. */
+.signbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  justify-content: space-between;
+  align-items: end;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.signbar p {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  max-width: 60ch;
+}
+.gov-notice {
+  font-size: 13.5px;
+  border-left: 2px solid var(--primary);
+  padding: 4px 0 4px 16px;
+}
+.gov-notice.err {
+  border-left-color: var(--risk);
+  color: var(--destructive-ink);
+}
+
+/* Key: small swatches with labels (mockup .key; prefixed, overview.css owns .key). */
+.skey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+}
+.skey i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+
+/* ---------- Lifecycle: an open segmented band of stages ---------- */
+.stageband {
+  display: flex;
+  height: 44px;
+  gap: 2px;
+}
+.stageband span {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+}
+.stageband span:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.stageband span:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.stage-n {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 2.2rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.lc-list {
+  display: grid;
+}
+
+/* Lifecycle breakdowns: one row per bucket, a button that filters the table below. */
+.bdrows {
+  display: grid;
+}
+.bdrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 40px;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 6px;
+  margin: 0 -6px;
+  border-top: 1px solid var(--line);
+  border-radius: 6px;
+  text-align: left;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.bdrow:first-child {
+  border-top: 0;
+}
+.bdrow:hover {
+  background: var(--tint);
+}
+.bdrow[aria-pressed="true"] {
+  background: var(--accent);
+}
+.bdrow:disabled {
+  cursor: default;
+  color: var(--muted-foreground);
+}
+.bdrow:disabled:hover {
+  background: none;
+}
+.bdrow small {
+  color: var(--muted-foreground);
+  font-size: 11.5px;
+  margin-left: 6px;
+}
+.bdrow .bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--muted);
+  overflow: hidden;
+}
+.bdrow .bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+}
+.bdrow .n {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Roadmap ---------- */
+/* Roadmap: a timeline. One line down the middle, features off it on alternating sides, each joined by
+   a dot and a short connector. */
+.tl {
+  --tl-gap: 56px; /* width of the middle column the line runs down */
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 8px 0;
+}
+.tl::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-1px);
+  background: linear-gradient(to bottom, var(--primary) 0 45%, var(--line) 75% 100%);
+}
+.tl-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--tl-gap) minmax(0, 1fr);
+}
+.tl-left .tl-card {
+  grid-column: 1;
+  text-align: right;
+}
+.tl-right .tl-card {
+  grid-column: 3;
+}
+/* Overlap neighbours on opposite sides so the line isn't a ladder of empty rows. */
+.tl-item + .tl-item {
+  margin-top: -36px;
+}
+.tl-dot {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--background);
+  z-index: 1;
+}
+.tl-later .tl-dot {
+  background: var(--background);
+  border: 2px solid var(--faint);
+}
+.tl-card {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  transition: border-color 0.15s;
+}
+.tl-item:hover .tl-card {
+  border-color: var(--primary);
+}
+/* The connector from the card's edge to the dot. */
+.tl-card::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  width: calc(var(--tl-gap) / 2);
+  border-top: 1px solid var(--primary);
+}
+.tl-later .tl-card::before {
+  border-top: 1px dashed var(--faint);
+}
+.tl-left .tl-card::before {
+  left: 100%;
+}
+.tl-right .tl-card::before {
+  right: 100%;
+}
+.tl-card h3 {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.tl-card p {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+.tl-card .where {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.tl-end {
+  justify-self: center;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--background);
+  position: relative;
+}
+@media (max-width: 720px) {
+  .tl {
+    --tl-gap: 36px;
+  }
+  .tl::before {
+    left: 18px;
+  }
+  .tl-item {
+    grid-template-columns: var(--tl-gap) minmax(0, 1fr);
+  }
+  .tl-left .tl-card,
+  .tl-right .tl-card {
+    grid-column: 2;
+    text-align: left;
+  }
+  .tl-item + .tl-item {
+    margin-top: 8px;
+  }
+  .tl-dot {
+    left: 18px;
+  }
+  .tl-card::before,
+  .tl-left .tl-card::before {
+    left: auto;
+    right: 100%;
+    width: calc(var(--tl-gap) / 2);
+  }
+  .tl-end {
+    justify-self: start;
+    margin-left: 13px;
+  }
+}
+
+/* ---------- Integrations ---------- */
+.plats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 32px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.plat {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  position: relative;
+  min-width: 0;
+}
+.plat .mk {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: var(--tint);
+  color: var(--primary);
+}
+.plat.live .mk {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.plat .pn {
+  font-size: 14px;
+  font-weight: 600;
+}
+.plat .pt {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.plat-btn {
+  white-space: nowrap;
+}
+.connect-panel {
+  background: var(--tint);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+@media (max-width: 1100px) {
+  .fw,
+  .fw.pol,
+  .fw.fwk,
+  .fw.polk {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 20px;
+  }
+  .fw > .ds,
+  .fw > .cv,
+  .fw > .res {
+    grid-column: 1;
+  }
+  .fw > .end {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: start;
+  }
+  .plats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .plats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reqs li {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+  .reqs li > :last-child {
+    grid-column: 2;
+  }
+  .connect-panel {
+    padding: 18px 16px;
+    margin: 0 -4px;
+  }
+  .fw .end {
+    flex-direction: column;
+    align-items: end;
+  }
+  .fw.fwk .end {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw,
+  .sw::after {
+    transition: none;
+  }
+}
+
+/* ---------- Controls: risk levels and tool levels in one checklist matrix (ADR 0027, 0040) ---------- */
+.rl-scroll {
+  overflow-x: auto;
+}
+.rl-matrix {
+  min-width: 560px;
+}
+.rl-matrix th[scope="row"] {
+  white-space: normal;
+  text-align: left;
+  font-weight: 400;
+  padding: 11px 16px 11px 0;
+  border-top: 1px solid var(--line);
+  cursor: help;
+}
+.rl-matrix td {
+  padding: 11px 0;
+}
+.rl-matrix .rl-col {
+  width: 13%;
+  text-align: center;
+  font-weight: 600;
+  font-size: 12.5px;
+  padding-right: 0;
+  white-space: normal;
+}
+.rl-matrix .rl-col small {
+  display: block;
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.rl-matrix .rl-cell {
+  text-align: center;
+  vertical-align: middle;
+}
+.rl-matrix .rl-cell svg {
+  display: inline-block;
+  stroke-width: 2.2;
+}
+.rl-group th {
+  text-align: left;
+  padding: 26px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 300;
+  color: var(--foreground);
+  border-bottom: 1px solid var(--foreground);
+}
+.rl-group th small {
+  display: block;
+  white-space: normal;
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.rl-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+}
+.rl-tool th[scope="row"] {
+  overflow-wrap: break-word;
+}
+.rl-matrix td.rl-empty,
+.rl-matrix .rl-more td {
+  padding: 12px 0;
+  text-align: left;
+  font-size: 13px;
+  color: var(--muted-foreground);
+  border-top: 1px solid var(--line);
+}
+.rl-matrix tbody tr:first-child th {
+  padding-top: 8px;
+}
+.rl-matrix tbody tr:not(.rl-group):hover {
+  background: var(--secondary);
+}
+.rl-unacceptable {
+  color: var(--destructive-ink);
+}
+.rl-matrix .rl-cell.rl-unacceptable:has(svg) {
+  background: var(--risk-tint);
+}
+.rl-high {
+  color: var(--destructive-ink);
+}
+.rl-limited {
+  color: var(--warning-ink);
+}
+.rl-minimal {
+  color: var(--muted-foreground);
+}
+.rl-note {
+  max-width: 72ch;
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+}
+/* Editing (ADR 0025): empty cells become buttons; a moved row says who moved it. */
+.rl-pick {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+  vertical-align: middle;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+.rl-pick.def {
+  border-style: dashed;
+  border-color: var(--muted-foreground);
+}
+.rl-pick:hover:not(:disabled),
+.rl-pick:focus-visible {
+  border-color: currentColor;
+  background: color-mix(in oklch, currentColor 14%, transparent);
+}
+.rl-pick:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.rl-pick:disabled {
+  cursor: wait;
+  opacity: 0.5;
+}
+.rl-change {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--primary);
+  cursor: default;
+}
+.rl-reset {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: var(--foreground);
+}
+.rl-reset:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.rl-moved th[scope="row"] {
+  box-shadow: inset 2px 0 0 var(--primary);
+  padding-left: 10px;
+}
+/* Phones: fit all four level columns on screen, so the ticks are visible without scrolling. */
+@media (max-width: 720px) {
+  .rl-matrix {
+    min-width: 0;
+    font-size: 12.5px;
+  }
+  .rl-matrix .rl-col {
+    width: 58px;
+    font-size: 10px;
+    letter-spacing: -0.01em;
+  }
+  .rl-matrix .rl-col small {
+    display: none;
+  }
+}
+
+/* ---------- Frameworks page (ADR 0032): in-page links, and checks grouped by testing type ---------- */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 16px;
+  font-size: 13px;
+}
+.jump a {
+  color: var(--muted-foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.jump a:hover {
+  color: var(--foreground);
+  text-decoration-color: currentColor;
+}
+.view [id] {
+  scroll-margin-top: 72px;
+}
+/* A section that folds behind its heading (components/collapsible-section.tsx). */
+.sec-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-align: left;
+  border-radius: 4px;
+}
+.sec-toggle:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.sec-toggle svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--muted-foreground);
+  transition: transform 0.2s;
+}
+.sec.closed .sec-toggle svg,
+.chk.closed .sec-toggle svg {
+  transform: rotate(-90deg);
+}
+.sec-toggle:hover svg {
+  color: var(--foreground);
+}
